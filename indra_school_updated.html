@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Индра Кибер Сургууль - Ирээдүйн боловсрол</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.2); }
+            to { text-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.4); }
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: slideUp 1s ease-out 0.5s forwards;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: slideUp 1s ease-out 0.8s forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+            opacity: 0;
+            animation: slideUp 1s ease-out 1.1s forwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.6);
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatAround 15s linear infinite;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .features {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .stats .section-title {
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .programs {
+            background: #fff;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 4rem;
+        }
+
+        @media (min-width: 1200px) {
+            .program-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .program-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .program-card:nth-child(2) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .program-card:nth-child(3) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .program-card:nth-child(4) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .program-card:hover {
+            transform: scale(1.05);
+        }
+
+        .program-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .facilities {
+            background: #f8f9fa;
+        }
+
+        .facilities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 3rem;
+        }
+
+        .facility-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .facility-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .facility-item .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title { font-size: 2.5rem; }
+            .cta-section h2 { font-size: 2.5rem; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="floating-elements">
+            <div class="floating-element" style="left: 10%; animation-delay: 0s;">💻</div>
+            <div class="floating-element" style="left: 20%; animation-delay: 2s;">🎨</div>
+            <div class="floating-element" style="left: 80%; animation-delay: 4s;">🚀</div>
+            <div class="floating-element" style="left: 70%; animation-delay: 6s;">🌐</div>
+            <div class="floating-element" style="left: 90%; animation-delay: 8s;">⚡</div>
+        </div>
+        <div class="hero-content">
+            <div class="logo">ИНДРА</div>
+            <h1>Кибер Сургууль</h1>
+            <h1 style="margin-top: 2rem;">Ирээдүйн боловсрол</h1>
+            <p>Технологи, хос хэл, хүмүүжлийн цогц боловсролоор дэлхийн шилдэг их дээд сургуулиудад тэнцэх чадварлаг иргэнийг бэлтгэдэг сургууль</p>
+            <a href="https://shorturl.at/uXGZy" class="cta-button" target="_blank">Элсэлт авах</a>
+        </div>
+        <div class="scroll-indicator">
+            <div style="font-size: 2rem;">↓</div>
+            <div style="font-size: 0.9rem; margin-top: 5px;">Scroll down</div>
+        </div>
+    </section>
+
+    <section class="section features" id="features">
+        <div class="container">
+            <h2 class="section-title">CYBER Хөтөлбөр</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Програм хангамж</h3>
+                    <p>Python, HTML, CSS, JavaScript, React, Node.js зэрэг технологи дээр суурилсан практик хөгжүүлэлт. Бодит төслүүд дээр ажиллаж мэргэжлийн туршлага хуримтлуулна.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>График дизайн</h3>
+                    <p>UI/UX, Motion design, Illustration, Видео монтаж зэрэг чиглэлээр бүтээлч сэтгэлгээ хөгжүүлнэ. Орчин үеийн дизайн хэрэгслүүдийг ашиглан мэргэжлийн бүтээл туурвина.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Дижитал маркетинг</h3>
+                    <p>Google, Meta сертификаттай олон улсын түвшний хөтөлбөрөөр маркетингийн мэргэжил эзэмшинэ. Цифр дэлхийн маркетингийн бүх арга барилыг эзэмшинэ.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Хос хэлний сургалт</h3>
+                    <p>IELTS 6.5+ болон HSK 6 түвшин хүртэл гүнзгий түвшинд эзэмших хэлний хөтөлбөр. Олон улсын стандартад нийцсэн хэлний боловсрол олгоно.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section stats">
+        <div class="container">
+            <h2 class="section-title">Манай амжилт тоогоор</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>30+</h3>
+                    <p>Таеквондо, Балет, Сагс, Хөл Бөмбөг, Воллейбол, Агаарын Теннис, Төгөлдөр Хуур, Гитар, Шатар, Ой тогтоолт гэх мэт хүүхдийг хөгжүүлэх үнэгүй секц дугуйлангууд.</p>
+                </div>
+                <div class="stat-item">
+                    <h3>96%</h3>
+                    <p>Төгсөгчдийн тэтгэлэгт хамрагдах эсвэл сурсан мэргэжлээрээ ажилд орох хувь</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-target="6.5+">6.5+</h3>
+                    <p>IELTS дундаж оноо ба HSK 4-5</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Эцэг эхчүүдийн сэтгэл ханамж</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section programs" id="programs">
+        <div class="container">
+            <h2 class="section-title">Мэргэжлийн хөтөлбөрүүд</h2>
+            <div class="program-grid">
+                <div class="program-card">
+                    <h3>💻 Programming</h3>
+                    <p>Вэб болон mobile application хөгжүүлэлт, алгоритм, дата бүтэц зэрэг бодит ур чадваруудыг эзэмшинэ. Дан ганц ажлын байранд бэлэн мэдлэг чадвартай болохоос гадна таны хүүхэд өөрийн бизнесийг хийсэн ч вэб аппликешн хөгжүүлэх чадвартай болно.</p>
+                </div>
+                <div class="program-card">
+                    <h3>🎨 Graphic Design</h3>
+                    <p>Visual Communication, Brand Design, Composition, Color Harmony зэрэг мэргэжлийн түвшинд бүтээлч чадавхиа хөгжүүлнэ.</p>
+                </div>
+                <div class="program-card">
+                    <h3>📱 Digital Marketing</h3>
+                    <p>Content Creation, Social Media Marketing, SEO, Google Ads, Facebook boost зэрэг орчин үеийн маркетингийн арга барилуудыг эзэмшинэ. Үүнээс гадна маркетинг сэтгэл зүйг сурч худалдан авагч, үйлчлүүлэгчдийн анхаарлыг яаж татах, яаж амжилттай борлуулалт хийх талаар шинжлэх ухааны суурь зарчимтай сурах болно.</p>
+                </div>
+                <div class="program-card">
+                    <h3>🎨 Digital Art</h3>
+                    <p>Хүүхэд гараа ашиглаж, дижитал технологитой хослуулан дизайн гарган зурж сурах нь дан ганц ажлын байранд хэрэг болох чадвар биш тархины хөгжилд маш чухал нөлөөтэй. Mankind буюу хүн төрөлхтөн гэдэг үгийн "Man" гэдэг үг нь Латин хэлнээс гаралтай "гар" гэсэн утгатай үг юм. Тиймээс Англи хэлэнд "manual labor", "manuscript" гэх мэт гараар хийдэг зүйлсийг нэрлэдэг.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section facilities">
+        <div class="container">
+            <h2 class="section-title">Орчин үеийн сургалтын орчин</h2>
+            <div class="facilities-list">
+                <div class="facility-item">
+                    <div class="icon">🥽</div>
+                    <h3>VR/AR лаборатори</h3>
+                    <p>Виртуал болон бодит орчинд сургалт явуулах хамгийн сүүлийн үеийн технологи ашиглаж мэдлэг чадвараа хөгжүүлнэ.</p>
+                </div>
+                <div class="facility-item">
+                    <div class="icon">💻</div>
+                    <h3>iMac студи</h3>
+                    <p>График дизайн болон програмчлалын хичээлд зориулсан мэргэжлийн техник хэрэгсэл ашиглана.</p>
+                </div>
+                <div class="facility-item">
+                    <div class="icon">🏊</div>
+                    <h3>Дотоод усан сан</h3>
+                    <p>Биеийн тамир болон амралт зугаалгын орчин</p>
+                </div>
+                <div class="facility-item">
+                    <div class="icon">📚</div>
+                    <h3>Дижитал номын сан</h3>
+                    <p>Хязгааргүй мэдээллийн эх сурвалжтай орчин үеийн номын сан</p>
+                </div>
+                <div class="facility-item">
+                    <div class="icon">🎵</div>
+                    <h3>30+ үнэгүй секц дугуйлан</h3>
+                    <p>Спорт, урлаг, шинжлэх ухаан, оюун ухаан зэрэг олон төрлийн чадвар эзэмшүүлэх сургалтууд</p>
+                </div>
+                <div class="facility-item">
+                    <div class="icon">🍽️</div>
+                    <h3>Эрүүл хоолны газар</h3>
+                    <p>Эрүүл хоол хүнсээр хангах орчин үеийн цайны газар</p>
+                </div>
+                <div class="facility-item">
+                    <div class="icon">🏫</div>
+                    <h3>Цоо шинээр барилга</h3>
+                    <p>Дөнгөж энэ жилээс ашиглалтанд орж буй цоо шинэ байранд гэгээлэг орчин.</p>
+                </div>
+                <div class="facility-item">
+                    <div class="icon">😌</div>
+                    <h3>Сэтгэл зүйн дэмжлэг</h3>
+                    <p>Америкын Social Emotional Learning буюу SEL хөтөлбөр. Сурагчдын сэтгэл зүйн эрүүл мэндийг анхаарч туслалцаа дэмжлэг үзүүлэх сэтгэл зүйч.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Хүүхдийнхээ ирээдүйд хийх хамгийн том хөрөнгө оруулалт</h2>
+            <p>Индра бол зөвхөн сургууль биш, хүүхдийн ирээдүйн амжилтын тулгуур суурь юм.</p>
+            <div class="cta-buttons">
+                <a href="https://shorturl.at/uXGZy" class="btn-secondary" target="_blank">Элсэлт авах</a>
+            </div>
+            <div style="margin-top: 2rem; color: rgba(255,255,255,0.8); font-size: 1.1rem;">
+                📍 ХУД 24-р хороо Belmonte Luxury Residence<br>
+                ИНДРА КИБЕР СУРГУУЛЬ<br>
+                📞 +976 7277 3030<br>
+                Ulaanbaatar, Mongolia, 17080
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Индра Кибер Сургууль. Бүх эрх хуулиар хамгаалагдсан.</p>
+            <p>Улаанбаатар хот | indra@amjilt.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections for animation
+        document.querySelectorAll('.feature-card, .program-card, .facility-item, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target) {
+            const text = element.textContent;
+            if (text.includes('6.5+')) {
+                element.textContent = '6.5+';
+                return;
+            }
+            
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (text.includes('+') ? '+' : '') + (text.includes('%') ? '%' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (text.includes('+') ? '+' : '') + (text.includes('%') ? '%' : '');
+                }
+            }, 20);
+        }
+
+        // Animate counters when stats section comes into view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-item h3');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        const number = parseInt(text.replace(/[^\d]/g, ''));
+                        animateCounter(stat, number);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
